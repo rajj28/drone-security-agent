@@ -5,14 +5,13 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green)](https://fastapi.tiangolo.com)
 [![React 19](https://img.shields.io/badge/React-19-61dafb)](https://react.dev)
-[![Fly.io](https://img.shields.io/badge/Fly.io-Deployed-8b5cf6)](https://drone-security-agent.fly.dev/)
 [![Gemini 2.5](https://img.shields.io/badge/Gemini-2.5%20Pro%20%2F%20Flash-orange)](https://ai.google.dev)
 
 > An end-to-end AI agent that ingests drone surveillance video, extracts frames using intelligent strategies, analyzes each frame with multi-model vision AI, detects security threats, generates alerts, and provides a natural-language Q&A interface — all exposed through a production REST API and React dashboard.
 
-**Live Demo:** [https://drone-security-agent.fly.dev/](https://drone-security-agent.fly.dev/)
-
 ---
+
+![Dashboard with a finished video run](docs/images/dashboard.jpg)
 
 ## Table of Contents
 
@@ -247,7 +246,7 @@ See `.env.example` for the full list.
 ### Upload Video
 
 ```bash
-curl -X POST "https://drone-security-agent.fly.dev/upload-video" \
+curl -X POST "http://localhost:8000/upload-video" \
   -F "file=@surveillance.mp4" \
   -F "extraction_strategy=hybrid" \
   -F "max_frames=100"
@@ -406,14 +405,6 @@ python evaluate_project.py
 1. Create a new analyzer in `src/` implementing the analysis interface
 2. Register it in the pipeline in `src/api.py` → `process_video_pipeline()`
 3. Update the alert engine rules if needed
-
----
-
-## Live Deployment
-
-- **Dashboard + API:** https://drone-security-agent.fly.dev/
-- **Health Check:** https://drone-security-agent.fly.dev/health
-- **API Docs:** https://drone-security-agent.fly.dev/docs
 
 ---
 
